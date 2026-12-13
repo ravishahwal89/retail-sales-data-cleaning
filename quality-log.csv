@@ -1,0 +1,15 @@
+check,value,note
+rows_in_raw_file,525,Data rows read from the raw CSV (header excluded)
+exact_duplicates_removed,25,All 8 fields identical to an earlier row; first copy kept
+rows_after_dedup,500,Rows entering validation
+category_labels_trimmed,8,Leading/trailing spaces removed
+category_labels_recased,8,Lower-case labels converted to Title Case
+rows_quarantined_total,17,Failed at least one validation rule; see quarantine file
+quarantine_invalid_date,10,Rows quarantined with reason INVALID_DATE
+quarantine_missing_unit_price,8,Rows quarantined with reason MISSING_UNIT_PRICE
+rows_accepted_clean,483,Rows written to clean CSV
+order_ids_still_repeated_in_clean,0,"Same order_id, different content (kept, flagged)"
+reconciliation_raw_eq_clean_plus_quarantine_plus_dups,PASS,525 = 483 + 17 + 25
+raw_file_unchanged,PASS,SHA-256 c66e88733035cb99... before and after
+returned_rows_in_clean,39,Kept; line_revenue set to 0.00
+total_line_revenue_clean,699180.00,"quantity x unit_price, non-returned rows only"
